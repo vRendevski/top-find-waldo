@@ -1,0 +1,29 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Scene {
+  id           Int           @id @default(autoincrement())
+  imageUrl     String        @unique
+  answerX      Int
+  answerY      Int
+  playthroughs Playthrough[]
+}
+
+model Playthrough {
+  id        String    @id @default(cuid())
+  username  String    @default("Anonymous")
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
+  scene     Scene     @relation(fields: [sceneId], references: [id])
+  sceneId   Int
+}
