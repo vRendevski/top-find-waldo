@@ -21,6 +21,7 @@ model Scene {
 
 model Playthrough {
   id        String    @id @default(cuid())
+  active    Boolean   @default(false)
   username  String    @default("Anonymous")
   startedAt DateTime  @default(now())
   endedAt   DateTime?
