@@ -8,7 +8,7 @@ export default function IndexPage() {
       <h1 className="text-3xl">Where's Waldo?</h1>
       <p>Can you find Waldo and make it to the scoreboard?</p>
       <Button>
-        <Link to="/play">Play Now!</Link>
+        <Link to="/scenes">Play Now!</Link>
       </Button>
     </main>
   )
