@@ -21,11 +21,19 @@ model Scene {
 }
 
 model Playthrough {
-  id        String    @id @default(cuid())
-  active    Boolean   @default(false)
-  username  String    @default("Anonymous")
-  startedAt DateTime  @default(now())
+  id        String           @id @default(cuid())
+  state     PlaythroughState @default(ACTIVE)
+  expiresAt DateTime
+  startedAt DateTime         @default(now())
   endedAt   DateTime?
-  scene     Scene     @relation(fields: [sceneId], references: [id])
+  duration  Int?
+  username  String           @default("Anonymous")
+  scene     Scene            @relation(fields: [sceneId], references: [id])
   sceneId   Int
+}
+
+enum PlaythroughState {
+  ACTIVE
+  FINISHED
+  EXPIRED
 }
