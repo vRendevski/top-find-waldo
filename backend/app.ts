@@ -8,7 +8,7 @@ import playthroughExpiryCron from "./src/crons/playthroughExpiryCron";
 
 const app = express();
 
-const ASSETS_PATH = path.join(__dirname, "./src/assets");
+const ASSETS_PATH = path.join(__dirname, "./assets");
 app.use("/assets", express.static(ASSETS_PATH));
 
 app.use(express.json());
