@@ -36,16 +36,9 @@ const playMove = validateWith(PlayMoveRequestSchema, PlayMoveResponseSchema, asy
     throw createHttpError(400, "Playthrough not active");
   }
 
-  const distance = Math.floor(
-    Math.hypot(
-      playthrough.scene.answerX - x, 
-      playthrough.scene.answerY - y
-    )
-  );
-
-  const WINNING_DISTANCE = 30;
-
-  if(distance > WINNING_DISTANCE) {
+  const WINNING_TOLERANCE = 0.03;
+  if(Math.abs(x - playthrough.scene.answerX) < WINNING_TOLERANCE 
+    && Math.abs(y - playthrough.scene.answerY) < WINNING_TOLERANCE) {
     return { winner: false };
   }
 

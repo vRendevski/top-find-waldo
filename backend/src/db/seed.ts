@@ -25,8 +25,8 @@ async function main(){
 
   await seedScene("fvn_and_games_in_ancient_rome.jpg", {
     title: "FVN AND GAMES IN ANCIENT ROME",
-    answerX: 1245,
-    answerY: 535,
+    answerX: 0.41513399894902786,
+    answerY: 0.28688524590163933,
   });
 
   console.log("seeding done!");
