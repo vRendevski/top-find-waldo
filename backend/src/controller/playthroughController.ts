@@ -2,10 +2,10 @@ import createHttpError from "http-errors";
 import { Request, Response, NextFunction } from "express";
 import GameService from "../service/PlaythroughService";
 import playthroughSelect from "../select/playthroughSelect";
-import { StartGameRequestBody, PlayMoveRequestParams, PlayMoveRequestBody, SetUsernameRequestBody, StartGameRequestSchema, PlayMoveRequestSchema, SetUsernameRequestSchema, SetUsernameRequestParams } from "../types/playthroughs.request"
-import { StartGameResponse, PlayMoveResponse, StartGameResponseSchema, PlayMoveResponseSchema } from "../types/playthroughs.response"
+import { StartGameRequestBody, PlayMoveRequestParams, PlayMoveRequestBody, SetUsernameRequestBody, StartGameRequestSchema, PlayMoveRequestSchema, SetUsernameRequestSchema, SetUsernameRequestParams } from "../models/playthroughs.request"
+import { StartGameResponse, PlayMoveResponse, StartGameResponseSchema, PlayMoveResponseSchema } from "../models/playthroughs.response"
 import validateWith from "../middleware/validationMiddleware";
-import { EmptyResponseSchema } from "../types/empty";
+import { EmptyResponseSchema } from "../models/empty";
 import { PlaythroughState } from "../generated/prisma";
 
 const startGame = validateWith(StartGameRequestSchema, StartGameResponseSchema, async function (

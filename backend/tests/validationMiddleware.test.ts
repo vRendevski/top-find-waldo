@@ -2,7 +2,7 @@ import * as z from "zod";
 import { ZodError } from "zod";
 import validateWith from "../src/middleware/validationMiddleware";
 import { Request, Response, NextFunction } from "express";
-import { EmptyRequestSchema, EmptyResponseSchema } from "../src/types/empty";
+import { EmptyRequestSchema, EmptyResponseSchema } from "../src/models/empty";
 
 describe("validateWith", () => {
   let mockNext: jest.MockedFunction<NextFunction>;

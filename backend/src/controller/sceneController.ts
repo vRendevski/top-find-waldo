@@ -1,9 +1,9 @@
 import { Request, Response, NextFunction } from "express";
 import SceneService from "../service/SceneService";
 import sceneSelect from "../select/sceneSelect";
-import { EmptyRequestSchema } from "../types/empty";
-import { GetSceneLeaderboardRequestSchema, GetSceneLeaderboardRequestParams} from "../types/scenes.request";
-import { GetSceneLeaderboardResponse, GetScenesResponseSchema, GetScenesResponse, GetSceneLeaderboardResponseSchema } from "../types/scenes.response";
+import { EmptyRequestSchema } from "../models/empty";
+import { GetSceneLeaderboardRequestSchema, GetSceneLeaderboardRequestParams} from "../models/scenes.request";
+import { GetSceneLeaderboardResponse, GetScenesResponseSchema, GetScenesResponse, GetSceneLeaderboardResponseSchema } from "../models/scenes.response";
 import validateWith from "../middleware/validationMiddleware";
 
 const getScenes = validateWith(EmptyRequestSchema, GetScenesResponseSchema, async function (
