@@ -2,8 +2,8 @@ import createHttpError from "http-errors";
 import { Request, Response, NextFunction } from "express";
 import GameService from "../service/PlaythroughService";
 import playthroughSelect from "../select/playthroughSelect";
-import { StartGameRequestBody, PlayMoveRequestParams, PlayMoveRequestBody, SetUsernameRequestBody, StartGameRequestSchema, PlayMoveRequestSchema, SetUsernameRequestSchema, SetUsernameRequestParams } from "../types/playthroughTypes.request"
-import { StartGameResponse, PlayMoveResponse, StartGameResponseSchema, PlayMoveResponseSchema } from "../types/playthroughTypes.response"
+import { StartGameRequestBody, PlayMoveRequestParams, PlayMoveRequestBody, SetUsernameRequestBody, StartGameRequestSchema, PlayMoveRequestSchema, SetUsernameRequestSchema, SetUsernameRequestParams } from "../types/playthroughs.request"
+import { StartGameResponse, PlayMoveResponse, StartGameResponseSchema, PlayMoveResponseSchema } from "../types/playthroughs.response"
 import validateWith from "../middleware/validationMiddleware";
 import { EmptyResponseSchema } from "../types/empty";
 import { PlaythroughState } from "../generated/prisma";
