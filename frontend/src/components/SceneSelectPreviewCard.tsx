@@ -11,7 +11,7 @@ interface LevelPreviewCardProps {
   onClick: () => void 
 }
 
-export default function LevelPreviewCard({ title, imageUrl, onClick }: LevelPreviewCardProps){
+export default function SceneSelectPreviewCard({ title, imageUrl, onClick }: LevelPreviewCardProps){
   return (
     <Card className="pt-0 hover:cursor-pointer hover:border-white/75 transition-colors duration-300" onClick={onClick}>
       <CardContent className="px-0">

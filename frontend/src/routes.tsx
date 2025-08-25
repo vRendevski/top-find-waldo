@@ -1,6 +1,7 @@
 import { type RouteObject } from "react-router";
 import IndexPage from "./pages/IndexPage";
 import SceneSelectPage from "./pages/SceneSelectPage";
+import PlayPage from "./pages/PlayPage";
 
 const routes: RouteObject[] = [
   {
@@ -10,6 +11,10 @@ const routes: RouteObject[] = [
   {
     path: "/scenes",
     Component: SceneSelectPage
+  },
+  {
+    path: "/play/:sceneId",
+    Component: PlayPage
   }
 ];
 
