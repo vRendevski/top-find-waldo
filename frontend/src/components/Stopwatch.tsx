@@ -1,4 +1,7 @@
 import useStopwatch from "@/hooks/useStopwatch";
+import {
+  formatMinuteSecond 
+} from "@/utils/formatTime"
 
 type StopwatchFormat = "MinuteSecond"
 
@@ -9,18 +12,9 @@ interface StopwatchProps {
 }
 
 function formatStopwatchTime(millisecondsElapsed: number, format: StopwatchFormat){
-  function formatMinuteSecond(){
-    const secondsElapsed = Math.floor(millisecondsElapsed / 1000);
-    const minutesElapsed = Math.floor(secondsElapsed / 60);
-    const secondsLeftover = Math.floor(secondsElapsed % 60);
-    const minutesElapsedStr = String(minutesElapsed).padStart(2, '0');
-    const secondsLeftoverStr = String(secondsLeftover).padStart(2, '0');
-    return `${minutesElapsedStr}:${secondsLeftoverStr}`;
-  }
-
   switch(format){
     case "MinuteSecond":
-      return formatMinuteSecond();
+      return formatMinuteSecond(millisecondsElapsed);
     default: { 
       const _guard: never = format;
       return _guard; 
