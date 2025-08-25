@@ -1,7 +1,10 @@
 {
   "scripts": {
     "dev": "nodemon app.ts",
-    "test": "jest"
+    "test": "jest",
+    "seed": "ts-node ./src/db/seed.ts",
+    "migrate:dev": "prisma migrate dev",
+    "migrate:reset": "prisma migrate reset"
   },
   "dependencies": {
     "@prisma/client": "^6.14.0",

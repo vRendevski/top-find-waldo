@@ -37,8 +37,8 @@ const playMove = validateWith(PlayMoveRequestSchema, PlayMoveResponseSchema, asy
   }
 
   const WINNING_TOLERANCE = 0.03;
-  if(Math.abs(x - playthrough.scene.answerX) < WINNING_TOLERANCE 
-    && Math.abs(y - playthrough.scene.answerY) < WINNING_TOLERANCE) {
+  if(Math.abs(x - playthrough.scene.answerX) > WINNING_TOLERANCE 
+    || Math.abs(y - playthrough.scene.answerY) > WINNING_TOLERANCE) {
     return { winner: false };
   }
 

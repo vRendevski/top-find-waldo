@@ -13,8 +13,8 @@ export const PlayMoveRequestSchema = z.object({
     playthroughId: z.string(),
   }),
   body: z.object({
-    x: z.number().int(),
-    y: z.number().int()
+    x: z.number(),
+    y: z.number()
   })
 })
 

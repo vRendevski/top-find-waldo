@@ -15,8 +15,8 @@ model Scene {
   id           Int           @id @default(autoincrement())
   title        String
   imageUrl     String        @unique
-  answerX      Int
-  answerY      Int
+  answerX      Float
+  answerY      Float
   playthroughs Playthrough[]
 }
 
