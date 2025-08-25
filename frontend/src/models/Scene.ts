@@ -5,3 +5,11 @@ export interface Scene {
 }
 
 export type GetScenesResponse = Scene[];
+
+export type GetSceneLeaderboardResponse = {
+  id: string,
+  startedAt: Date,
+  endedAt: Date,
+  duration: number,
+  username: string
+}[];
